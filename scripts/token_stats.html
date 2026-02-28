@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦐 OpenViking Token 节省统计</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .refresh-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .refresh-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .savings-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .savings-highlight h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .savings-percent {
+            font-size: 4em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .savings-detail {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .savings-detail .item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .savings-detail .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        
+        .savings-detail .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #f8f9fa;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .layer-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .layer-l0 { background: #fee2e2; color: #dc2626; }
+        .layer-l1 { background: #fef3c7; color: #d97706; }
+        .layer-l2 { background: #dbeafe; color: #2563eb; }
+        
+        .progress-bar {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: white;
+            font-size: 1.2em;
+        }
+        
+        .error {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .timestamp {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        
+        .chart-container {
+            margin-top: 20px;
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦐 OpenViking Token 节省统计</h1>
+            <p>实时监控记忆层 Token 使用情况与节省效果</p>
+            <button class="refresh-btn" onclick="loadStats()">🔄 刷新数据</button>
+        </header>
+        
+        <div id="loading" class="loading">
+            正在加载数据...
+        </div>
+        
+        <div id="error" class="error" style="display: none;"></div>
+        
+        <div id="content" style="display: none;">
+            <!-- Token 节省概览 -->
+            <div class="savings-highlight">
+                <h2>🎯 Token 节省率</h2>
+                <div class="savings-percent" id="savingsPercent">0%</div>
+                <div class="savings-detail">
+                    <div class="item">
+                        <div class="value" id="traditionalTokens">0</div>
+                        <div class="label">传统 RAG</div>
+                    </div>
+                    <div class="item">
+                        <div class="value" id="openvikingTokens">0</div>
+                        <div class="label">OpenViking</div>
+                    </div>
+                    <div class="item">
+                        <div class="value" id="savedTokens">0</div>
+                        <div class="label">已节省</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <!-- 上下文层统计 -->
+                <div class="card">
+                    <h2>📚 上下文分层</h2>
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="l0Files">0</div>
+                            <div class="stat-label">L0 摘要文件</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="l1Files">0</div>
+                            <div class="stat-label">L1 概览文件</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="l2Files">0</div>
+                            <div class="stat-label">L2 详情文件</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalFiles">0</div>
+                            <div class="stat-label">总文件数</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 20px; color: #667eea;">Token 分布</h3>
+                    <div style="margin-top: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span><span class="layer-badge layer-l0">L0</span> 摘要层</span>
+                            <span id="l0Percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="l0Progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span><span class="layer-badge layer-l1">L1</span> 概览层</span>
+                            <span id="l1Percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="l1Progress" style="width: 0%; background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span><span class="layer-badge layer-l2">L2</span> 详情层</span>
+                            <span id="l2Percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="l2Progress" style="width: 0%; background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 记忆统计 -->
+                <div class="card">
+                    <h2>🧠 记忆统计</h2>
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalMemories">0</div>
+                            <div class="stat-label">总记忆数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="prefMemories">0</div>
+                            <div class="stat-label">偏好设置</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="entityMemories">0</div>
+                            <div class="stat-label">实体记忆</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="eventMemories">0</div>
+                            <div class="stat-label">事件记忆</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 20px; color: #667eea;">最近记忆</h3>
+                    <table id="recentMemoriesTable">
+                        <thead>
+                            <tr>
+                                <th>名称</th>
+                                <th>大小</th>
+                                <th>时间</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 分类详情 -->
+            <div class="card">
+                <h2>📊 按类别统计</h2>
+                <table id="categoryTable">
+                    <thead>
+                        <tr>
+                            <th>类别</th>
+                            <th>L0 文件</th>
+                            <th>L1 文件</th>
+                            <th>L2 文件</th>
+                            <th>L0 Token</th>
+                            <th>L1 Token</th>
+                            <th>L2 Token</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            
+            <div class="timestamp" id="timestamp"></div>
+        </div>
+    </div>
+    
+    <script>
+        async function loadStats() {
+            const loading = document.getElementById('loading');
+            const content = document.getElementById('content');
+            const error = document.getElementById('error');
+            
+            loading.style.display = 'block';
+            content.style.display = 'none';
+            error.style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/stats');
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                
+                const data = await response.json();
+                renderStats(data);
+                
+                loading.style.display = 'none';
+                content.style.display = 'block';
+            } catch (err) {
+                loading.style.display = 'none';
+                error.style.display = 'block';
+                error.textContent = '❌ 加载失败：' + err.message;
+            }
+        }
+        
+        function renderStats(data) {
+            const savings = data.token_savings;
+            const layers = data.context_layers;
+            const memories = data.memories;
+            
+            // Token 节省
+            document.getElementById('savingsPercent').textContent = savings.savings_percent + '%';
+            document.getElementById('traditionalTokens').textContent = formatNumber(savings.traditional_tokens);
+            document.getElementById('openvikingTokens').textContent = formatNumber(savings.openviking_tokens);
+            document.getElementById('savedTokens').textContent = formatNumber(savings.saved_tokens);
+            
+            // 上下文层
+            document.getElementById('l0Files').textContent = layers.l0_files;
+            document.getElementById('l1Files').textContent = layers.l1_files;
+            document.getElementById('l2Files').textContent = layers.l2_files;
+            document.getElementById('totalFiles').textContent = layers.total_files;
+            
+            const totalTokens = layers.l0_tokens + layers.l1_tokens + layers.l2_tokens;
+            if (totalTokens > 0) {
+                const l0Pct = ((layers.l0_tokens / totalTokens) * 100).toFixed(1);
+                const l1Pct = ((layers.l1_tokens / totalTokens) * 100).toFixed(1);
+                const l2Pct = ((layers.l2_tokens / totalTokens) * 100).toFixed(1);
+                
+                document.getElementById('l0Percent').textContent = l0Pct + '%';
+                document.getElementById('l1Percent').textContent = l1Pct + '%';
+                document.getElementById('l2Percent').textContent = l2Pct + '%';
+                
+                document.getElementById('l0Progress').style.width = l0Pct + '%';
+                document.getElementById('l1Progress').style.width = l1Pct + '%';
+                document.getElementById('l2Progress').style.width = l2Pct + '%';
+            }
+            
+            // 记忆统计
+            document.getElementById('totalMemories').textContent = memories.total;
+            document.getElementById('prefMemories').textContent = memories.preferences;
+            document.getElementById('entityMemories').textContent = memories.entities;
+            document.getElementById('eventMemories').textContent = memories.events;
+            
+            // 最近记忆表格
+            const recentTbody = document.querySelector('#recentMemoriesTable tbody');
+            recentTbody.innerHTML = '';
+            memories.recent_files.slice(0, 5).forEach(file => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${file.name}</td>
+                    <td>${formatSize(file.size)}</td>
+                    <td>${formatTime(file.modified)}</td>
+                `;
+                recentTbody.appendChild(row);
+            });
+            
+            // 分类表格
+            const categoryTbody = document.querySelector('#categoryTable tbody');
+            categoryTbody.innerHTML = '';
+            for (const [cat, stats] of Object.entries(layers.by_category)) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${cat}</strong></td>
+                    <td>${stats.l0_files}</td>
+                    <td>${stats.l1_files}</td>
+                    <td>${stats.l2_files}</td>
+                    <td>${formatNumber(stats.l0_tokens)}</td>
+                    <td>${formatNumber(stats.l1_tokens)}</td>
+                    <td>${formatNumber(stats.l2_tokens)}</td>
+                `;
+                categoryTbody.appendChild(row);
+            }
+            
+            // 时间戳
+            document.getElementById('timestamp').textContent = 
+                '最后更新：' + new Date(data.timestamp).toLocaleString('zh-CN');
+        }
+        
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
+            return num.toString();
+        }
+        
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+        
+        function formatTime(iso) {
+            const date = new Date(iso);
+            return date.toLocaleString('zh-CN');
+        }
+        
+        // 页面加载时获取数据
+        loadStats();
+        
+        // 每 30 秒自动刷新
+        setInterval(loadStats, 30000);
+    </script>
+</body>
+</html>
