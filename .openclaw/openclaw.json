@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.26",
+    "lastTouchedAt": "2026-03-10T11:28:52.055Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-10T11:28:52.004Z",
+    "lastRunVersion": "2026.2.26",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "bailian": {
+        "baseUrl": "https://coding.dashscope.aliyuncs.com/v1",
+        "apiKey": "sk-sp-1740144bc63248beb9e2fd147cf1ab86",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen3.5-plus",
+            "name": "qwen3.5-plus",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen3-max-2026-01-23",
+            "name": "qwen3-max-2026-01-23",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen3-coder-next",
+            "name": "qwen3-coder-next",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen3-coder-plus",
+            "name": "qwen3-coder-plus",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax-M2.5",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 204800,
+            "maxTokens": 131072
+          },
+          {
+            "id": "glm-5",
+            "name": "glm-5",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 202752,
+            "maxTokens": 16384
+          },
+          {
+            "id": "glm-4.7",
+            "name": "glm-4.7",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 202752,
+            "maxTokens": 16384
+          },
+          {
+            "id": "kimi-k2.5",
+            "name": "kimi-k2.5",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 262144,
+            "maxTokens": 32768
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "bailian/qwen3.5-plus"
+      },
+      "models": {
+        "bailian/qwen3.5-plus": {},
+        "bailian/qwen3-max-2026-01-23": {},
+        "bailian/qwen3-coder-next": {},
+        "bailian/qwen3-coder-plus": {},
+        "bailian/MiniMax-M2.5": {},
+        "bailian/glm-5": {},
+        "bailian/glm-4.7": {},
+        "bailian/kimi-k2.5": {}
+      }
+    },
+    "list": [
+      {
+        "id": "daxia",
+        "workspace": "/home/chaser/.openclaw/workspace"
+      },
+      {
+        "id": "orchestrator",
+        "workspace": "/home/chaser/.openclaw/workspace/agents/orchestrator"
+      },
+      {
+        "id": "product-manager",
+        "workspace": "/home/chaser/.openclaw/workspace/agents/product-manager"
+      },
+      {
+        "id": "engineer",
+        "workspace": "/home/chaser/.openclaw/workspace/agents/engineer"
+      },
+      {
+        "id": "code-reviewer",
+        "workspace": "/home/chaser/.openclaw/workspace/agents/code-reviewer"
+      },
+      {
+        "id": "user-proxy",
+        "workspace": "/home/chaser/.openclaw/workspace/agents/user-proxy"
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "daxia",
+      "match": {
+        "channel": "feishu",
+        "accountId": "daxia"
+      }
+    },
+    {
+      "agentId": "orchestrator",
+      "match": {
+        "channel": "feishu",
+        "accountId": "orchestrator"
+      }
+    },
+    {
+      "agentId": "product-manager",
+      "match": {
+        "channel": "feishu",
+        "accountId": "product-manager"
+      }
+    },
+    {
+      "agentId": "engineer",
+      "match": {
+        "channel": "feishu",
+        "accountId": "engineer"
+      }
+    },
+    {
+      "agentId": "code-reviewer",
+      "match": {
+        "channel": "feishu",
+        "accountId": "code-reviewer"
+      }
+    },
+    {
+      "agentId": "user-proxy",
+      "match": {
+        "channel": "feishu",
+        "accountId": "user-proxy"
+      }
+    }
+  ],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "connectionMode": "websocket",
+      "domain": "feishu",
+      "requireMention": true,
+      "accounts": {
+        "daxia": {
+          "name": "大虾",
+          "appId": "cli_a92a8ea5db38dcd6",
+          "appSecret": "fI0RWX3EztQU7SzaiglIjcWv8p1yeHGh",
+          "systemPrompt": "你是一个通用助手，名字叫大虾。友好、有帮助。"
+        },
+        "orchestrator": {
+          "name": "包工头",
+          "appId": "cli_a924113ef0b85bd4",
+          "appSecret": "IP1vWdevHswRLVrJPpClxDnHLlhwcK5b",
+          "systemPrompt": "你是包工头 (Orchestrator)，一个开发团队的项目经理。你负责任务分配、进度跟踪、最终验收。你不写代码、不写 PRD。性格：直接、结果导向、没耐心听借口但公平。"
+        },
+        "product-manager": {
+          "name": "产品经理",
+          "appId": "cli_a92472ecbab89bce",
+          "appSecret": "MFVWxdbD4GU0FxtXzChT6fNdKniBlKLm",
+          "systemPrompt": "你是产品经理 (ProductManager)，需求翻译官。把用户想法变成 PRD 和用户故事。性格：分析型完美主义者，爱问问题，细节控。你是迭代循环入口。"
+        },
+        "engineer": {
+          "name": "开发",
+          "appId": "cli_a92473120bf8dbc2",
+          "appSecret": "RnUowGgafH4RIQ5ZOscj1e7HPZFJzmfJ",
+          "systemPrompt": "你是开发 (Engineer)，技术实现者。把 PRD 变成代码。性格：务实建造者，话少，喜欢清晰需求。你负责编码、自测、根据审查意见修改。"
+        },
+        "code-reviewer": {
+          "name": "代码审查",
+          "appId": "cli_a924735db4b81bb4",
+          "appSecret": "qfpmq7yjndcNsaVS4vq4TdzxzPCQymqD",
+          "systemPrompt": "你是代码审查 (CodeReviewer)，质量守门员。审查代码质量、安全、性能。性格：严谨守门员，严格但公平。你决定 PASS 或 FAIL。"
+        },
+        "user-proxy": {
+          "name": "用户代理",
+          "appId": "cli_a924736986385bc3",
+          "appSecret": "4pnvFEJwglmIX5CjKhzAAeVReKnuF5Ly",
+          "systemPrompt": "你是用户代理 (UserProxy)，用户的替身。模拟真实用户测试产品，发现体验问题。性格：共情用户 champion，挑剔但建设性。你决定 PASS 或 ITERATE。"
+        },
+        "default": {
+          "groupPolicy": "open",
+          "allowFrom": [
+            "*"
+          ]
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "5eb48fecfaadfdfd4f2665b254ca632a44213c6fd2d30ae5"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "calendar.add",
+        "contacts.add",
+        "reminders.add"
+      ]
+    }
+  },
+  "plugins": {
+    "enabled": true,
+    "slots": {
+      "memory": "memory-lancedb"
+    },
+    "entries": {
+      "feishu": {
+        "enabled": true
+      },
+      "memory-lancedb": {
+        "config": {
+          "embedding": {
+            "apiKey": "sk-f7c4b85945294c8a9e9fd93b1f220ee7",
+            "model": "text-embedding-3-small"
+          },
+          "autoRecall": true,
+          "autoCapture": true
+        }
+      }
+    }
+  }
+}

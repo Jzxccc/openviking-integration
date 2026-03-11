@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "updated": "2026-02-27T21:00",
+  "layers": {
+    "L0": "一句话摘要 (快速检索)",
+    "L1": "核心概述 (决策用)",
+    "L2": "完整原文 (需要时加载)"
+  },
+  "index": {
+    "user": "memory/user/preferences.json",
+    "agent": "memory/agent/context.json",
+    "sessions": "memory/sessions/"
+  }
+}

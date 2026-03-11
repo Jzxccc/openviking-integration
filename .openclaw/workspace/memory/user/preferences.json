@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "name": "chaser",
+    "timezone": "Asia/Shanghai",
+    "updated": "2026-02-27T21:00"
+  },
+  "preferences": {
+    "language": "中文",
+    "response_style": "简洁、直接、有帮助",
+    "contact": {
+      "method": "webchat",
+      "status": "first_session"
+    }
+  },
+  "context": {
+    "L0": "用户 chaser，在中国，第一次和 AI 助手对话",
+    "L1": "正在帮我(AI)建立身份和偏好设置。之前没有使用过 AI 助手。对话语言是中文。"
+  },
+  "history": []
+}
